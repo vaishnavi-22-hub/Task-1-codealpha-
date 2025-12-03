@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="title">Simple E-Commerce Store</h1>
+
+    <div class="product-container">
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200" />
+            <h3>Red Shoes</h3>
+            <p>$40</p>
+            <button onclick="addToCart('Red Shoes', 40)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200" />
+            <h3>Smart Watch</h3>
+            <p>$55</p>
+            <button onclick="addToCart('Smart Watch', 55)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200" />
+            <h3>Headphones</h3>
+            <p>$30</p>
+            <button onclick="addToCart('Headphones', 30)">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <a class="cart-btn" href="cart.html">Go to Cart</a>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background-image: url("https://wallpaperaccess.com/full/317501.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.title {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+    font-size: 35px;
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.product-card {
+    width: 220px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product-card button {
+    padding: 8px 15px;
+    margin-top: 10px;
+    background: #ff6600;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.cart-btn {
+    display: block;
+    width: 130px;
+    padding: 10px;
+    background: black;
+    color: white;
+    text-align: center;
+    margin: 40px auto;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart!");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <h1>Your Cart</h1>
+
+    <div id="cartItems"></div>
+
+    <h2 id="total">Total: $0</h2>
+
+    <a href="index.html">Back to Products</a>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartItems");
+
+        let total = 0;
+
+        cart.forEach(item => {
+            let div = document.createElement("div");
+            div.innerHTML = `<p>${item.name} - $${item.price}</p>`;
+            container.appendChild(div);
+
+            total += item.price;
+        });
+
+        document.getElementById("total").innerText = "Total: $" + total;
+    </script>
+
+</body>
+</html>
+
